@@ -11,8 +11,9 @@ public class Player extends Jogador{
         contador++;
     }
 
-    public static Pokemon selecionarPokemon(Scanner sc, Pokedex pokedex) {
+    public static Pokemon selecionarPokemon(Scanner sc, Pokedex pokedex) throws PokemonInvalidoException {
         Pokemon escolhido = null;
+
         while (escolhido == null) {
             pokedex.exibirPokedex();
             System.out.println("==================================================");
@@ -23,10 +24,10 @@ public class Player extends Jogador{
                 escolhido = Pokedex.getPokemonPorIndice(indice);
             } else {
                 sc.next(); // Limpa se digitarem letra
+                throw new PokemonInvalidoException("ERRO... Você deve digitar um número");
             }
-
             if (escolhido == null) {
-                System.out.println("⚠️ Escolha inválida! Tente novamente.");
+                throw new PokemonInvalidoException("Pokemon não encontrado, tente novamente ");
             }
         }
         return escolhido;

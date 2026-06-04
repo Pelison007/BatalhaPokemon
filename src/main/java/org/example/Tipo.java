@@ -179,8 +179,6 @@ public enum Tipo {
         if (fraquezas != null && fraquezas.contains(defensor)) {
             return 0.5;
         }
-
         return 1.0;
     }
-
 }

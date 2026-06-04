@@ -2,6 +2,7 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.Assert.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PokemonTest {
@@ -74,5 +75,43 @@ public class PokemonTest {
                 chicoteVinha.getTipo().Multiplicador(charmander.getTipo1());
 
         assertEquals(0.5, multiplicador);
+    }
+
+    @Test
+    void pokemonComVidaMaiorQueZeroDeveEstarVivo() {
+
+        Pokemon pikachu = Pokedex.getPokemonPorIndice(1);
+
+        assertTrue(pikachu.estaVivo());
+    }
+
+    @Test
+    void receberDanoNaoPodeDeixarVidaNegativa() {
+
+        Pokemon pikachu = Pokedex.getPokemonPorIndice(1);
+
+        pikachu.receberDano(9999);
+
+        assertEquals(0, pikachu.getVida());
+    }
+
+    @Test
+    void deveRetornarAtaquePorIndice() {
+
+        Pokemon pikachu = Pokedex.getPokemonPorIndice(1);
+
+        Ataque ataque = pikachu.getAtaquePorIndice(1);
+
+        assertNotNull(ataque);
+    }
+
+    @Test
+    void indiceInvalidoDeveRetornarNull() {
+
+        Pokemon pikachu = Pokedex.getPokemonPorIndice(1);
+
+        Ataque ataque = pikachu.getAtaquePorIndice(999);
+
+        assertNull(ataque);
     }
 }

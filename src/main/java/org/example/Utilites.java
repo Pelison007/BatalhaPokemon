@@ -25,7 +25,7 @@ public class Utilites {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("\nPressione ENTER para continuar...");
+        System.out.println("\nPressione ENTER para voltar ao MENU...");
         scanner.nextLine();
     }
 }
